@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>For Vân Anh</title>
+    <style>
+        body {
+            margin: 0;
+            background: black;
+            overflow: hidden;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .text {
+            position: absolute;
+            color: #ff9bb3;
+            font-size: 15px;
+            white-space: nowrap;
+            opacity: 0;
+            animation: floatDown linear forwards;
+            text-shadow: 0 0 8px rgba(255, 150, 180, 0.8);
+        }
+
+        .heart {
+            position: absolute;
+            color: red;
+            font-size: 14px;
+            animation: floatDown linear forwards;
+            text-shadow: 0 0 10px red;
+        }
+
+        @keyframes floatDown {
+            0% {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(110vh);
+                opacity: 0;
+            }
+        }
+
+        /* ===== QR BOX ===== */
+        .qr-box {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.65);
+            padding: 10px;
+            border-radius: 12px;
+            text-align: center;
+            color: #ff9bb3;
+            font-size: 12px;
+            z-index: 999;
+        }
+
+        #qrcode canvas {
+            border-radius: 8px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- QR CODE -->
+    <div class="qr-box">
+        <div>📱 Quét mã này nha</div>
+        <div id="qrcode"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+    <script>
+        /* ===== NỘI DUNG CHỮ RƠI ===== */
+        const messages = [
+            "Anh lỗi emm nhiều",
+            "Anh hứa không ún bia nhiều nữa",
+            "Lâu lâu có dịp vui vẻ thoii",
+            "Em đừng lẫy anh nữa",
+            "Em đừng giận anh nữa được không",
+            "Anh sẽ quan tâm em nhiều hơn",
+            "Chỉ cần em cười là anh ổn",
+            "Yêu em ❤️"
+        ];
+
+        function createText() {
+            const el = document.createElement("div");
+            el.className = "text";
+            el.innerText = messages[Math.floor(Math.random() * messages.length)];
+            el.style.left = Math.random() * window.innerWidth + "px";
+            el.style.animationDuration = (8 + Math.random() * 6) + "s";
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 15000);
+        }
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            heart.style.animationDuration = (6 + Math.random() * 6) + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 15000);
+        }
+
+        setInterval(createText, 800);
+        setInterval(createHeart, 600);
+
+        /* ===== TẠO QR ===== */
+        new QRCode(document.getElementById("qrcode"), {
+            text: "https://LINK-CUA-BAN-O-DAY",
+            width: 110,
+            height: 110,
+            colorDark: "#ff4d6d",
+            colorLight: "#000000"
+        });
+    </script>
+
+</body>
+
+</html>
